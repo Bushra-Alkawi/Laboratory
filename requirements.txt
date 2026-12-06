@@ -1,7 +1,8 @@
 alembic==1.13.3
 aniso8601==9.0.1
 babel==2.16.0
-bcrypt==4.2.0
+Flask-Bcrypt==1.0.1
+bcrypt==4.0.1
 bleach==6.2.0
 blinker==1.9.0
 cffi==1.17.1
@@ -13,7 +14,6 @@ email_validator==2.2.0
 Flask==3.1.0
 Flask-Admin==1.6.1
 Flask-BabelEx==0.9.4
-Flask-Bcrypt==1.0.1
 Flask-CKEditor==1.0.0
 Flask-JWT-Extended==4.6.0
 Flask-Login==0.6.3
