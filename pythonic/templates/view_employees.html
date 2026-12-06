@@ -1,0 +1,27 @@
+{% extends "dashboard.html"%}
+{% block view_employees %}
+
+
+<!-- View Employees-->
+<div class="{{'tab-pane show active fade p-3' if active_tab=='view_employees' else 'tab-pane fade p-3'}}" 
+id="nav-view_employees"
+    role="tabpanel" aria-labelledby="nav-view_employees-tab">
+
+<h1>Employees</h1>
+<ul class="list-group">
+    {% for employee in employees %}
+        <li class="list-group-item">
+            <a href="{{url_for('employee', user_id=employee.user_id)}}">{{ employee.name }}</a>
+
+            <a href="{{ url_for('delete_employee', user_id=employee.user_id) }}" 
+            class="btn pink btn-sm float-right bb">Delete Employee</a>
+
+
+           
+
+        </li>
+    {% endfor %}
+</ul>
+    </div>
+
+{% endblock view_employees %}

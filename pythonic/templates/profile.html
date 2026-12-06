@@ -1,0 +1,105 @@
+{% extends "dashboard.html"%}
+{% block profile %}
+
+<!-- Profile -->
+<div class="{{'tab-pane show active fade p-3' if active_tab=='profile' else 'tab-pane fade p-3'}}" id="nav-profile"
+    role="tabpanel" aria-labelledby="nav-profile-tab">
+    <form action=" " method="POST" enctype="multipart/form-data">
+        {{ profile_form.hidden_tag() }}
+        <fieldset class='form-group'>
+            <legend class='border-bottom mb-4'>Personal Information</legend>
+            <img class="rounded-circle user-img" src="{{image_file}}" alt="">
+            <div class='form-group'>
+                <div class="row mb-3">
+                    <div class="col">
+                        <label for="fname" class="bold-label">First Name</label>
+                        <input class="form-control" type="text" value="{{ current_user.fname}}" readonly>
+                    </div>
+                    <div class="col">
+                        <label for="lname" class="bold-label">Last Name</label>
+                        <input class="form-control" type="text" value="{{ current_user.lname}}" readonly>
+                    </div>
+                    <div class="col">
+                        <label for="username" class="bold-label">User Name</label>
+                        <input class="form-control" type="text" value="{{ current_user.username}}" readonly>
+                    </div>
+                    
+                </div>
+                <div class="row mb-3">
+                    <div class="col">
+                        {{ profile_form.email.label(class='bold-label')}}
+                        {% if profile_form.email.errors%}
+                        {{ profile_form.email(class='form-control form-control-lg is-invalid')}}
+                        <div class="invalid-feedback">
+                            {% for error in profile_form.email.errors %}
+                            <span>{{error}}</span>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        {{ profile_form.email(class='form-control form-control')}}
+                        {% endif %}
+                    </div>
+
+                    <div class="col">
+                        {{ profile_form.mobile.label(class='bold-label')}}
+                        {% if profile_form.mobile.errors%}
+                        {{ profile_form.mobile(class='form-control form-control-lg is-invalid')}}
+                        <div class="invalid-feedback">
+                            {% for error in profile_form.mobile.errors %}
+                            <span>{{error}}</span>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        {{ profile_form.mobile(class='form-control form-control')}}
+                        {% endif %}
+                    </div>
+
+                    <div class="col">
+                        {{ profile_form.birth_date.label(class='bold-label')}}
+                        {% if profile_form.birth_date.errors%}
+                        {{ profile_form.birth_date(class='form-control form-control-lg is-invalid')}}
+                        <div class="invalid-feedback">
+                            {% for error in profile_form.birth_date.errors %}
+                            <span>{{error}}</span>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        {{ profile_form.birth_date(class='form-control form-control')}}
+                        {% endif %}
+                    </div>
+                </div>
+
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend class="border-bottom my-3">More Information</legend>
+            <div class="form-group">
+                <div class="my-3">
+                    {{ profile_form.details.label(class='bold-label') }}
+                    {{ profile_form.details(class='form-control') }}
+                </div>
+                <div>
+                    {{ profile_form.picture.label(class='bold-label')}}
+                    <br>
+
+                    <label class="custom-file-upload">
+                        <img src="{{ url_for('static', filename='images (1).png') }}" alt="Upload" class="upload-icon">
+                        {{ profile_form.picture(class='file-input') }} <!-- The actual file input is hidden -->
+                    </label>
+                    {% for error in profile_form.picture.errors %}
+                        <span style="color: red;">[{{ error }}]</span>
+                    {% endfor %}
+                </div>
+
+                <br>
+        
+        
+                <div class="col-12">
+                    <button class="btn purple" type="submit">Update</button>
+                </div>
+            </div>
+        </fieldset>
+    </form>
+</div>
+
+{% endblock profile %}

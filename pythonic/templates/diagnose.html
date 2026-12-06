@@ -1,0 +1,564 @@
+{% extends "dashboard.html"%}
+{% block view_patients %}
+<br>
+
+
+{% set all_roles = {'is_admin': false,
+                    'is_manager': false,
+                    'is_employee': false,
+                    'is_doctor':false,
+                    'is_patient': false}
+
+%}
+{% for role in current_user.roles %}
+    {% if current_user.roles == 'admin' %}
+    {% set all_roles = all_roles.update({'is_admin': true}) %}
+    {% elif current_user.roles == 'manager' %}
+    {% set all_roles = all_roles.update({'is_manager': true}) %}
+    {% elif current_user.roles == 'employee' %}
+    {% set all_roles = all_roles.update({'is_employee': true}) %}
+    {% elif current_user.roles == 'doctor' %}
+    {% set all_roles = all_roles.update({'is_doctor': true}) %}
+    {% elif current_user.roles == 'patient' %}
+    {% set all_roles = all_roles.update({'is_patient': true}) %}
+    {% endif %}
+
+
+{% endfor %}
+
+
+{% set bad_result = {
+                    'bad_widal':false,
+                    'bad_wright': false,
+                    'bad_glucose': false,
+
+                    'bad_Hemoglobin': false,
+                    'bad_HCT': false,
+
+                    'bad_rbcs': false,
+                    'bad_WBCS': false,
+
+                    'low_mcv': false,
+                    'mid_mcv': false,
+                    'high_mcv': false,
+
+
+                    'bad_Neutrophils': false,
+                    'bad_Lymphocytosis': false,
+                    'bad_Eosinophilia' : false,
+
+                    'bad_B9': false,
+                    'bad_B12': false,
+
+                    'bad_Ferritin': false,
+                    'bad_FeSerum': false,
+
+                    'bad_TIBC': false,
+                    'bad_CRP': false,
+                    'bad_ESR': false,
+                    
+                    'bad_Reticulocyte_Count': false,
+                    'bad_LDH': false
+                }
+
+%}
+{% set x = 0 %}
+<div>
+    {% if test_group %}
+    <p dir="rtl" style="font-size: 30px; text-align: right; font-family: 'Amiri';">  الأمراض المتوقعة لتحاليل المريض {{patient.name}}</p>
+    <p></p>
+    <p dir="rtl" style="font-size: 30px; text-align: right; font-family: 'Amiri';">التي أجريت بتاريخ: {{test_group.date_posted.strftime('%Y-%m-%d %H:%M:%S')}}</p>
+
+        <ul class="list-group">
+                    <ul>
+                        {% for test in test_group.tests %}
+                            <!-- <li>{{ test.test.name }} : {{ test.result }}</li> -->
+                             <!-- <h1>{{test.test.name}}</h1> -->
+
+                             <!-- <p>Gender: {{ patient.user.gender if patient.user else 'Not specified' }}</p>                              -->
+
+                             {% if test.test.name == 'Widal' 
+                             and not (test.test.low <= test.result <= test.test.high) %}
+                             {% set bad_result = bad_result.update({'bad_widal': true}) %}
+                             {% elif test.test.name == 'Wright' and not (test.test.low <= test.result <= test.test.high) %}
+                             {% set bad_result = bad_result.update({'bad_wright': true}) %}
+                             {% elif test.test.name == 'Glucose' and not (test.test.low <= test.result <= test.test.high) %}
+                             {% set bad_result = bad_result.update({'bad_glucose': true}) %}
+
+
+                             {% elif test.test.name == 'Hemoglobin' 
+                                    and  (test.result < 13.5) and patient.user.gender=='male' %}
+                             {% set bad_result = bad_result.update({'bad_Hemoglobin': true}) %}
+                             {% elif test.test.name == 'Hemoglobin' 
+                             and (test.result < 11.5) and patient.user.gender =='female' %}
+                            {% set bad_result = bad_result.update({'bad_Hemoglobin': true}) %}
+
+
+                             {% elif test.test.name == 'HCT' and (test.result < 40) 
+                                and patient.user.gender =='male' %}
+                             {% set bad_result = bad_result.update({'bad_HCT': true}) %}
+
+                             {% elif test.test.name == 'HCT' and (test.result < 37) 
+                             and patient.user.gender=='female' %}
+                             {% set bad_result = bad_result.update({'bad_HCT': true}) %}
+
+
+
+                             {% elif test.test.name == 'RBCs' and 
+                                    (test.result < test.test.low) %}
+                             {% set bad_result = bad_result.update({'bad_rbcs': true}) %}
+                             {% elif test.test.name == 'WBCS' 
+                             and (test.result > test.test.high) %}
+                             {% set bad_result = bad_result.update({'bad_WBCS': true}) %}
+
+
+
+                             {% elif test.test.name == 'MCV' and (test.result < 80) %}
+                             {% set bad_result = bad_result.update({'low_mcv': true}) %}
+                             {% elif test.test.name == 'MCV' and 
+                                 (80 <= test.result <= 100) %}
+                             {% set bad_result = bad_result.update({'mid_mcv': true}) %}
+                             {% elif test.test.name == 'MCV' and (test.result >100) %}
+                             {% set bad_result = bad_result.update({'high_mcv': true}) %}
+
+
+
+                             <!--عدلات-->
+                             {% elif test.test.name == 'Neutrophils' 
+                             and (test.result > test.test.high) %}
+                             {% set bad_result = bad_result.update({'bad_Neutrophils': true}) %}
+                             <!-- لمفاويات -->
+                             {% elif test.test.name == 'Lymphocytosis' 
+                             and (test.result > test.test.high) %}
+                             {% set bad_result = bad_result.update({'bad_Lymphocytosis': true}) %}
+
+                             <!--حمضات-->
+                             {% elif test.test.name == 'Eosinophilia'  
+                             and (test.result > test.test.high) %}
+                             {% set bad_result = bad_result.update({'bad_Eosinophilia': true}) %}
+
+                             {% elif test.test.name == 'B9' and not (test.test.low <= test.result <= test.test.high) %}
+                             {% set bad_result = bad_result.update({'bad_B9': true}) %}
+                             {% elif test.test.name == 'B12' and not (test.test.low <= test.result <= test.test.high) %}
+                             {% set bad_result = bad_result.update({'bad_B12': true}) %}
+
+                             {% elif test.test.name == 'Ferritin' 
+                             and (test.result < test.test.low) %}
+                             {% set bad_result = bad_result.update({'bad_Ferritin': true}) %}
+                             {% elif test.test.name == 'Fe Serum' 
+                             and (test.result < test.test.low) %}
+                             {% set bad_result = bad_result.update({'bad_FeSerum': true}) %}
+
+                             {% elif test.test.name == 'TIBC' 
+                             and (test.result > test.test.high) %}
+                             {% set bad_result = bad_result.update({'bad_TIBC': true}) %}
+                             {% elif test.test.name == 'CRP' 
+                             and (test.result > test.test.high) %}
+                             {% set bad_result = bad_result.update({'bad_CRP': true}) %}
+                             {% elif test.test.name == 'ESR' 
+                             and (test.result > test.test.high) %}
+                             {% set bad_result = bad_result.update({'bad_ESR': true}) %}
+
+                             {% elif test.test.name == 'Reticulocyte Count' 
+                             and not (test.test.low <= test.result <= test.test.high) %}
+                             {% set bad_result = bad_result.update({'bad_Reticulocyte_Count': true}) %}
+
+                             {% elif test.test.name == 'LDH' 
+                             and not (test.test.low <= test.result <= test.test.high) %}
+                             {% set bad_result = bad_result.update({'bad_LDH': true}) %}
+
+                             {%endif%}
+
+                         
+                                        
+                        {% endfor %}
+                        
+
+                        <ul>
+                       
+                        {% if bad_result.bad_widal == true %}
+                        {% set x = 1 %}
+                        <li class="list-group-item" dir="rtl" style="font-size: 30px; text-align: right; font-family: 'Amiri';">حمى تيفية<br>
+                        {% if not (all_roles.is_doctor)%}
+                            <a style="font-size: 20px;" 
+                        href="https://ar.wikipedia.org/wiki/%D8%AD%D9%85%D9%89_%D8%A7%D9%84%D8%AA%D9%8A%D9%81%D9%88%D8%A6%D9%8A%D8%AF">
+                         لمعرفة معلومات حول هذا المرض اضغط هنا</a>
+                         {%endif%}
+                        {%if all_roles.is_doctor%}
+                        <a href="{{url_for('page1',patient_id = patient.id, group_id = test_group.id, diagnose= 'الحمى التيفية')}}"
+                         class="btn purple" style="display: inline-block; font-size: 20px;">تأكيد المرض</a>
+                        <a href="{{url_for('page2',patient_id = patient.id, group_id = test_group.id, diagnose= 'الحمى التيفية')}}"
+                         class="btn pink" style="display: inline-block; font-size: 20px;">نفي المرض</a>
+                        <a href="{{url_for('create_test_group',patient_id = patient.id )}}" class="btn purple" style="display: inline-block;  background-color:cadetblue; font-size: 20px;">إضافة تحاليل</a>
+                        {%endif%}
+
+                    </li>
+
+                        {%endif%}
+                        {% if bad_result.bad_wright == true %}
+                        {% set x = 1 %}
+                        <li class="list-group-item" dir="rtl" style="font-size: 30px; text-align: right; font-family: 'Amiri';">حمى مالطية<br>
+                            {% if not (all_roles.is_doctor)%}
+                                <a style="font-size: 20px;" 
+                            href="">
+                             لمعرفة معلومات حول هذا المرض اضغط هنا</a>
+                             {%endif%}
+                            {%if all_roles.is_doctor%}
+                            <a href="{{url_for('page1',patient_id = patient.id, group_id = test_group.id, diagnose= 'الحمى المالطية')}}"
+                             class="btn purple" style="display: inline-block; font-size: 20px;">تأكيد المرض</a>
+                            <a href="{{url_for('page2',patient_id = patient.id, group_id = test_group.id, diagnose= 'الحمى المالطية')}}"
+                             class="btn pink" style="display: inline-block; font-size: 20px;">نفي المرض</a>
+                            <a href="{{url_for('create_test_group',patient_id = patient.id )}}" class="btn purple" style="display: inline-block;  background-color:cadetblue; font-size: 20px;">إضافة تحاليل</a>
+                            {%endif%}
+    
+                        </li>
+    
+
+
+                        {%endif%}
+
+                        {% if bad_result.bad_glucose == true %}
+                        {% set x = 1 %}
+                        <li class="list-group-item" dir="rtl" style="font-size: 30px; text-align: right; font-family: 'Amiri'"><b>مرض السكري</b>
+
+                            {% if not (all_roles.is_doctor)%}
+                            <br><a style="font-size: 20px;" 
+                        href="https://mawdoo3.com/%D9%85%D8%A7_%D9%87%D9%88_%D9%85%D8%B1%D8%B6_%D8%A7%D9%84%D8%B3%D9%83%D8%B1%D9%8A">
+                         لمعرفة معلومات حول هذا المرض اضغط هنا</a>
+                         {%endif%}
+
+                         {%if all_roles.is_doctor%}
+                        <a href="{{url_for('page1',patient_id = patient.id, group_id = test_group.id, diagnose= 'مرض السكري')}}"
+                         class="btn purple" style="display: inline-block; font-size: 20px;">تأكيد المرض</a>
+                        <a href="{{url_for('page2',patient_id = patient.id, group_id = test_group.id, diagnose= 'مرض السكري')}}"
+                         class="btn pink" style="display: inline-block; font-size: 20px;">نفي المرض</a>
+                        <a href="{{url_for('create_test_group',patient_id = patient.id )}}" class="btn purple" style="display: inline-block;  background-color:cadetblue; font-size: 20px;">إضافة تحاليل</a>
+                        {%endif%}
+
+
+                        </li>
+
+                        {%endif%}
+
+                        {% if bad_result.bad_rbcs == true and 
+                            (bad_result.bad_Hemoglobin == true or bad_result.bad_HCT == true) %}
+                            {%if bad_result.low_mcv%}
+                            {% set x = 1 %}
+
+
+                                {% if not (all_roles.is_doctor)%}
+                                <br>
+                                <div class="list-group-item" style="direction: rtl; text-align: right;">
+                                    <li 
+                                     style="font-size: 30px; font-family: 'Amiri'; display: inline-block; list-style: none; margin: 0;">
+                                         <b>فقر دم صغير الكريات ، يفضل إجراء تحاليل لعوز الحديد</b>
+                                    </li>
+                                    <a class="btn purple" 
+                                     href="{{url_for('extra1', patient_id=patient.id)}}" 
+                                     style="display: inline-block; margin-right: 205px; font-size: 20px;">
+                                        <b>إضافة تحاليل عوز الحديد</b>
+                                    </a>
+                                </div>
+                                {%endif%}
+    
+                             {%if all_roles.is_doctor%}
+                             <li class="list-group-item" dir="rtl" style="font-size: 30px; text-align: right; font-family: 'Amiri'"><b>فقر دم صغير الكريات </b>
+
+                            <a href="{{url_for('page1',patient_id = patient.id, group_id = test_group.id, diagnose= 'فقر الدم صغير الكريات ')}}"
+                             class="btn purple" style="display: inline-block; font-size: 20px;">تأكيد المرض</a>
+                            <a href="{{url_for('page2',patient_id = patient.id, group_id = test_group.id, diagnose= 'فقر الدم صغير الكريات ')}}"
+                             class="btn pink" style="display: inline-block; font-size: 20px;">نفي المرض</a>
+                            <a href="{{url_for('create_test_group',patient_id = patient.id )}}" class="btn purple" style="display: inline-block;  background-color:cadetblue; font-size: 20px;">إضافة تحاليل</a>
+                            {%endif%}
+    
+    
+                            </li>
+    
+                            
+                            
+                            
+<!-- 
+                           -->
+                            
+                            {%elif bad_result.mid_mcv%}
+                            {% set x = 1 %}
+                            <li class="list-group-item" dir="rtl" style="font-size: 30px; text-align: right; font-family: 'Amiri'"><b>فقر دم طبيعي الكريات</b>
+
+                                {% if not (all_roles.is_doctor)%}
+                                <br><a style="font-size: 20px;" 
+                            href="https://www.mayoclinic.org/ar/diseases-conditions/anemia/symptoms-causes/syc-20351360">
+                             لمعرفة معلومات حول هذا المرض اضغط هنا</a>
+                             {%endif%}
+    
+                             {%if all_roles.is_doctor%}
+                            <a href="{{url_for('page1',patient_id = patient.id, group_id = test_group.id, diagnose= 'فقر الدم طبيعي الكريات')}}"
+                             class="btn purple" style="display: inline-block; font-size: 20px;">تأكيد المرض</a>
+                            <a href="{{url_for('page2',patient_id = patient.id, group_id = test_group.id, diagnose= 'فقر الدم طبيعي الكريات')}}"
+                             class="btn pink" style="display: inline-block; font-size: 20px;">نفي المرض</a>
+                            <a href="{{url_for('create_test_group',patient_id = patient.id )}}" class="btn purple" style="display: inline-block;  background-color:cadetblue; font-size: 20px;">إضافة تحاليل</a>
+                            {%endif%}
+    
+    
+                            </li>
+                            {%elif bad_result.high_mcv%}
+                            {% set x = 1 %}
+
+                            <div class="list-group-item" style="direction: rtl; text-align: right;">
+                                <li 
+                                 style="font-size: 30px; font-family: 'Amiri'; display: inline-block; list-style: none; margin: 0;">
+                                     <b>فقر دم كبير الكريات ، يفضل إجراء تحاليل B9,B12</b>
+
+                                     {%if not (all_roles.is_doctor)%}
+                                    <br><a style="font-size: 20px;" 
+                                    href="https://altibbi.com/%D9%85%D8%B5%D8%B7%D9%84%D8%AD%D8%A7%D8%AA-%D8%B7%D8%A8%D9%8A%D8%A9/%D8%A7%D9%85%D8%B1%D8%A7%D8%B6-%D8%A7%D9%84%D8%AF%D9%85/%D9%81%D9%82%D8%B1-%D8%A7%D9%84%D8%AF%D9%85-%D9%83%D8%A8%D9%8A%D8%B1-%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D8%A7%D8%AA">
+                                     لمعرفة معلومات حول هذا المرض اضغط هنا</a> 
+                                     {%endif%}
+                                     
+                                     
+                                     {%if all_roles.is_doctor%}
+
+                                     <br>
+                                     <a href="{{url_for('page1',patient_id = patient.id, group_id = test_group.id, diagnose= 'فقر الدم كبير الكريات')}}" 
+                                     class="btn purple" style="display: inline-block; font-size: 20px;">تأكيد المرض</a>
+                                     <a href="{{url_for('page2',patient_id = patient.id, group_id = test_group.id, diagnose= 'فقر الدم كبير الكريات')}}"
+                                      class="btn pink" style="display: inline-block; font-size: 20px;">نفي المرض</a>
+                        <a href="{{url_for('create_test_group',patient_id = patient.id )}}" class="btn purple" style="display: inline-block;  background-color:cadetblue; font-size: 20px;">إضافة تحاليل</a>
+{%endif%}
+                                </li>
+                                <a class="btn purple" 
+                                 href="{{url_for('extra2', patient_id=patient.id)}}" 
+                                 style="display: inline-block; margin-right: 205px; font-size: 20px;">
+                                    <b>إضافة تحاليل B9,B12</b>
+                                </a>
+                            </div>
+                            
+
+                            {%endif%}
+                        {%endif%}
+
+                        {% if bad_result.bad_Ferritin == true and 
+                                bad_result.bad_FeSerum == true and bad_result.bad_TIBC == true %}
+                                {% set x = 1 %}
+                                <li class="list-group-item" dir="rtl" style="font-size: 30px; text-align: right; font-family: 'Amiri'"><b>عوز حديد</b>
+
+                                    {% if not (all_roles.is_doctor)%}
+                                    <br><a style="font-size: 20px;" 
+                                href="">
+                                 لمعرفة معلومات حول هذا المرض اضغط هنا</a>
+                                 {%endif%}
+        
+                                 {%if all_roles.is_doctor%}
+                                <a href="{{url_for('page1',patient_id = patient.id, group_id = test_group.id, diagnose= 'عوز الحديد')}}"
+                                 class="btn purple" style="display: inline-block; font-size: 20px;">تأكيد المرض</a>
+                                <a href="{{url_for('page2',patient_id = patient.id, group_id = test_group.id, diagnose= 'عوز الحديد')}}"
+                                 class="btn pink" style="display: inline-block; font-size: 20px;">نفي المرض</a>
+                                <a href="{{url_for('create_test_group',patient_id = patient.id )}}" class="btn purple" style="display: inline-block;  background-color:cadetblue; font-size: 20px;">إضافة تحاليل</a>
+                                {%endif%}
+        
+        
+                                </li>
+                           
+                        {%endif%}
+
+                        {% if bad_result.bad_WBCS == true and 
+                            bad_result.bad_ESR == true and bad_result.bad_CRP == true %}
+                            {%if bad_result.bad_Neutrophils%}
+                            {% set x = 1 %}
+                                
+                            <li class="list-group-item" dir="rtl" style="font-size: 30px; text-align: right; font-family: 'Amiri'">
+                                <b>حالة التهاب جرثومية</b>
+
+                                {% if not (all_roles.is_doctor)%}
+                                <br><a style="font-size: 20px;" 
+                            href="">
+                             لمعرفة معلومات حول هذا المرض اضغط هنا</a>
+                             {%endif%}
+    
+                             {%if all_roles.is_doctor%}
+                            <a href="{{url_for('page1',patient_id = patient.id, group_id = test_group.id, diagnose= 'حالة الالتهاب الجرثومية')}}"
+                             class="btn purple" style="display: inline-block; font-size: 20px;">تأكيد المرض</a>
+                            <a href="{{url_for('page2',patient_id = patient.id, group_id = test_group.id, diagnose= 'حالة الالتهاب الجرثومية')}}"
+                             class="btn pink" style="display: inline-block; font-size: 20px;">نفي المرض</a>
+                            <a href="{{url_for('create_test_group',patient_id = patient.id )}}" class="btn purple" style="display: inline-block;  background-color:cadetblue; font-size: 20px;">إضافة تحاليل</a>
+                            {%endif%}
+    
+    
+                            </li>
+    
+
+                            {%elif bad_result.bad_Lymphocytosis%}
+                            {% set x = 1 %}
+                            <li class="list-group-item" dir="rtl" style="font-size: 30px; text-align: right; font-family: 'Amiri'"><b>حالة التهاب فيروسية</b>
+
+                                {% if not (all_roles.is_doctor)%}
+                                <br><a style="font-size: 20px;" 
+                            href="">
+                             لمعرفة معلومات حول هذا المرض اضغط هنا</a>
+                             {%endif%}
+    
+                             {%if all_roles.is_doctor%}
+                            <a href="{{url_for('page1',patient_id = patient.id, group_id = test_group.id, diagnose= 'حالة الالتهاب الفيروسية')}}"
+                             class="btn purple" style="display: inline-block; font-size: 20px;">تأكيد المرض</a>
+                            <a href="{{url_for('page2',patient_id = patient.id, group_id = test_group.id, diagnose= 'حالة الالتهاب الفيروسية')}}"
+                             class="btn pink" style="display: inline-block; font-size: 20px;">نفي المرض</a>
+                            <a href="{{url_for('create_test_group',patient_id = patient.id )}}" class="btn purple" style="display: inline-block;  background-color:cadetblue; font-size: 20px;">إضافة تحاليل</a>
+                            {%endif%}
+    
+    
+                            </li>
+    
+                            {%elif bad_result.bad_Eosinophilia%}
+                            {% set x = 1 %}
+                            <h1> </h1>     
+                            <li class="list-group-item" dir="rtl" style="font-size: 30px; text-align: right; font-family: 'Amiri'"><b>انتان طفيليات</b>
+
+                                {% if not (all_roles.is_doctor)%}
+                                <br><a style="font-size: 20px;" 
+                            href="">
+                             لمعرفة معلومات حول هذا المرض اضغط هنا</a>
+                             {%endif%}
+    
+                             {%if all_roles.is_doctor%}
+                            <a href="{{url_for('page1',patient_id = patient.id, group_id = test_group.id, diagnose= 'انتان الطفيليات')}}"
+                             class="btn purple" style="display: inline-block; font-size: 20px;">تأكيد المرض</a>
+                            <a href="{{url_for('page2',patient_id = patient.id, group_id = test_group.id, diagnose= 'انتان الطفيليات')}}"
+                             class="btn pink" style="display: inline-block; font-size: 20px;">نفي المرض</a>
+                            <a href="{{url_for('create_test_group',patient_id = patient.id )}}" class="btn purple" style="display: inline-block;  background-color:cadetblue; font-size: 20px;">إضافة تحاليل</a>
+                            {%endif%}
+    
+    
+                            </li>
+                      
+                        {%endif%}
+                        {%endif%}   
+                        
+                        {%if bad_result.bad_B9 %}
+                        {% set x = 1 %}
+                        <li class="list-group-item" dir="rtl" style="font-size: 30px; text-align: right; font-family: 'Amiri'"><b>نقص في فيتامين B9</b>
+
+                            {% if not (all_roles.is_doctor)%}
+                            <br><a style="font-size: 20px;" 
+                        href="">
+                         لمعرفة معلومات حول هذا المرض اضغط هنا</a>
+                         {%endif%}
+
+                         {%if all_roles.is_doctor%}
+                        <a href="{{url_for('page1',patient_id = patient.id, group_id = test_group.id, diagnose= 'نقص فيتامين B9')}}"
+                         class="btn purple" style="display: inline-block; font-size: 20px;">تأكيد المرض</a>
+                        <a href="{{url_for('page2',patient_id = patient.id, group_id = test_group.id, diagnose= 'نقص فيتامين B9')}}"
+                         class="btn pink" style="display: inline-block; font-size: 20px;">نفي المرض</a>
+                        <a href="{{url_for('create_test_group',patient_id = patient.id )}}" class="btn purple" style="display: inline-block;  background-color:cadetblue; font-size: 20px;">إضافة تحاليل</a>
+                        {%endif%}
+
+
+                        </li>
+
+
+                        {%endif%}
+
+                        {%if bad_result.bad_B12 %}
+                        {% set x = 1 %}
+                        <li class="list-group-item" dir="rtl" style="font-size: 30px; text-align: right; font-family: 'Amiri'"><b>نقص في فيتامين B12</b>
+
+                            {% if not (all_roles.is_doctor)%}
+                            <br><a style="font-size: 20px;" 
+                        href="">
+                         لمعرفة معلومات حول هذا المرض اضغط هنا</a>
+                         {%endif%}
+
+                         {%if all_roles.is_doctor%}
+                        <a href="{{url_for('page1',patient_id = patient.id, group_id = test_group.id, diagnose= 'نقص فيتامين B12')}}"
+                         class="btn purple" style="display: inline-block; font-size: 20px;">تأكيد المرض</a>
+                        <a href="{{url_for('page2',patient_id = patient.id, group_id = test_group.id, diagnose= 'نقص فيتامين B12')}}"
+                         class="btn pink" style="display: inline-block; font-size: 20px;">نفي المرض</a>
+                        <a href="{{url_for('create_test_group',patient_id = patient.id )}}" class="btn purple" style="display: inline-block;  background-color:cadetblue; font-size: 20px;">إضافة تحاليل</a>
+                        {%endif%}
+
+
+                        </li>
+
+                        {%endif%}
+
+                        {%if bad_result.bad_Reticulocyte_Count %}
+                        {% set x = 1 %}
+                        <li class="list-group-item" dir="rtl" style="font-size: 30px; text-align: right; font-family: 'Amiri'"><b>خلل في نقي العظم</b>
+
+                            {% if not (all_roles.is_doctor)%}
+                            <br><a style="font-size: 20px;" 
+                        href="">
+                         لمعرفة معلومات حول هذا المرض اضغط هنا</a>
+                         {%endif%}
+
+                         {%if all_roles.is_doctor%}
+                        <a href="{{url_for('page1',patient_id = patient.id, group_id = test_group.id, diagnose= 'خلل في نقي العظم')}}"
+                         class="btn purple" style="display: inline-block; font-size: 20px;">تأكيد المرض</a>
+                        <a href="{{url_for('page2',patient_id = patient.id, group_id = test_group.id, diagnose= 'خلل في نقي العظم')}}"
+                         class="btn pink" style="display: inline-block; font-size: 20px;">نفي المرض</a>
+                        <a href="{{url_for('create_test_group',patient_id = patient.id )}}" class="btn purple" style="display: inline-block;  background-color:cadetblue; font-size: 20px;">إضافة تحاليل</a>
+                        {%endif%}
+
+
+                        </li>
+
+
+                        {%endif%}
+
+                        {%if bad_result.bad_LDH %}
+                        {% set x = 1 %}
+                        <li class="list-group-item" dir="rtl" style="font-size: 30px; text-align: right; font-family: 'Amiri'"><b>انحلال الكريات الحمراء</b>
+
+                            {% if not (all_roles.is_doctor)%}
+                            <br><a style="font-size: 20px;" 
+                        href="">
+                         لمعرفة معلومات حول هذا المرض اضغط هنا</a>
+                         {%endif%}
+
+                         {%if all_roles.is_doctor%}
+                        <a href="{{url_for('page1',patient_id = patient.id, group_id = test_group.id, diagnose= 'انحلال الكريات الحمراء')}}"
+                         class="btn purple" style="display: inline-block; font-size: 20px;">تأكيد المرض</a>
+                        <a href="{{url_for('page2',patient_id = patient.id, group_id = test_group.id, diagnose= 'انحلال الكريات الحمراء')}}"
+                         class="btn pink" style="display: inline-block; font-size: 20px;">نفي المرض</a>
+                        <a href="{{url_for('create_test_group',patient_id = patient.id )}}" class="btn purple" style="display: inline-block;  background-color:cadetblue; font-size: 20px;">إضافة تحاليل</a>
+                        {%endif%}
+
+
+                        </li>
+
+
+                        {%endif%}
+
+                        
+                        {%if x == 0 %}
+                        <li class="list-group-item" dir="rtl" 
+                        style="font-size: 30px; text-align: right; font-family: 'Amiri'">
+                        لا يوجد أمراض حسب نتائج التحاليل</li>
+
+                        {%endif%}
+                        
+
+
+
+
+
+
+                        
+                    </ul>
+                </ul>
+
+        </ul>
+
+        
+    {% else %}
+        <p>No test groups found.</p>
+    {% endif %}
+    
+
+</div>
+
+<br>
+<a href="{{ url_for('view_test_group', patient_id=patient.id) }}" style="margin-right: 0px; margin-left: 1070px;">Back</a>
+
+{% endblock view_patients %}
+
+
+

@@ -1,0 +1,56 @@
+{% extends "dashboard.html"%}
+{% block view_patients %}
+
+    <h3>Assign Result for {{ patient.name }}</h3>
+
+    
+    <form method="POST" action="">
+        <fieldset style="margin-right: 500px;">
+
+        {% if test_group %}
+        
+                <b>{{test_group.date_posted.strftime('%Y-%m-%d %H:%M:%S')}}- Tests: </b>
+                    <table>
+                        {% for test in test_group.tests %}
+                        <tr>
+                            <td>
+                                <label for="test.test.name"><b>{{ test.test.name }}:  </b></label>
+                            </td>
+                            <td>
+                                <input type="number" step="any" id="result_{{ test.id }}"
+                                name="result_{{ test.id }}" required value="{{test.result}}">
+                            </td>
+                            <tr>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                            </tr>
+                    {% endfor %} 
+                    </table>
+                
+        
+    {% else %}
+        <p>No tests found.</p>
+    {% endif %}
+
+
+
+        
+        <button type="submit" class="btn purple">
+                Assign Results
+        </button>
+
+        
+
+        <a href="{{ url_for('diagnose', patient_id = test_group.patient_id, group_id=test_group.id )}}" 
+        class="btn purple float-right">Diagnose diseases</a>
+        </fieldset>
+    </form>
+
+    <br>
+    <a href="{{ url_for('view_test_group', patient_id=patient.id) }}">Back</a>
+    {% endblock view_patients %}

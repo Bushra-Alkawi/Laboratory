@@ -1,0 +1,168 @@
+body::before {
+    display: block;
+    content: '';
+    height: 60px;
+}
+
+.card {
+    transition: 0.7s ease;
+    box-shadow: 0 5px 15px rgba(1 1 1/ 15);
+    border-radius: 5px;
+    margin: 5px;
+
+}
+
+.card:hover {
+    transform: scale(1.1);
+}
+
+.lesson {
+    box-shadow: 0 5px 15px rgba(200 200 200/ 15);
+    border-radius: 5px;
+    border: 1px solid #fff;
+
+}
+
+.post:hover {
+    /* transform: scale(1.1); */
+    opacity: 0.9;
+}
+
+.button_width {
+    min-width: 120px;
+    max-width: 120px;
+}
+
+.article-img {
+    height: 65px;
+    width: 65px;
+    margin-right: 8px;
+}
+
+.user-img {
+    height: 150px;
+    width: 150px;
+    margin-right: 8px;
+}
+
+.link {
+    text-decoration: none;
+}
+
+.nobull {
+    list-style-type: none;
+}
+
+.arabic-sc {
+    font-family: 'Rakkas', cursive;
+}
+
+.content-section {
+    background: #ffffff;
+    padding: 10px 20px;
+    border: 1px solid #dddddd;
+    border-radius: 3px;
+    margin-bottom: 20px;
+}
+
+.bb {
+    margin-right: 30px;
+}
+
+.cc {
+    margin-left: 10px;
+}
+
+.down {
+    margin-bottom: 30px;
+}
+
+.upload-container {
+    text-align: center;
+}
+
+.upload-button {
+    display: inline-block;
+    padding: 12px 20px;
+    font-size: 16px;
+    color: white;
+    background-color: #28a745; /* Green */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.upload-button:hover {
+    background-color: #218838; /* Darker green */
+}
+
+
+.upload-text {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #555;
+}
+
+.bold-label {
+    font-weight: bold;
+}
+
+.custom-file-upload {
+    display: inline-block;
+    padding: 6px 12px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.file-input {
+    display: none; /* Hide the default file input */
+}
+
+.upload-icon {
+    width: 30px; /* Adjust the size of the icon */
+    height: auto;
+}
+
+.bck{
+    
+        background-image: url('../static/image.png'); /* Path to your background image */
+        background-size: cover; /* Make the background cover the entire viewport */
+        background-repeat: no-repeat; /* Prevent the background from repeating */
+        background-position: center; /* Center the background image */
+    
+}
+
+.purple{
+    background-color: #af7ac5;
+    color:white;
+
+}
+
+
+
+.pink{
+    background-color: #F08080;
+    color:white;
+
+}
+
+/* .alert {
+    margin-top: 20px;
+} */
+
+.alert-purple {
+    background-color: #ebdef0;
+    color: #4a235a; 
+    font-weight: bold;
+
+}
+
+
+.alert-pink{
+    background-color: #fdedec;
+    color:#F08080;
+    font-weight: bold;
+
+
+}

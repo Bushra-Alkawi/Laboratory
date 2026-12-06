@@ -1,0 +1,151 @@
+{% extends "dashboard.html"%}
+{% block view_patients %}
+
+
+
+
+{% set all_roles = {'is_admin': false,
+                    'is_manager': false,
+                    'is_employee': false,
+                    'is_doctor':false,
+                    'is_patient': false}
+
+%}
+{% for role in current_user.roles %}
+    {% if current_user.roles == 'admin' %}
+    {% set all_roles = all_roles.update({'is_admin': true}) %}
+    {% elif current_user.roles == 'manager' %}
+    {% set all_roles = all_roles.update({'is_manager': true}) %}
+    {% elif current_user.roles == 'employee' %}
+    {% set all_roles = all_roles.update({'is_employee': true}) %}
+    {% elif current_user.roles == 'doctor' %}
+    {% set all_roles = all_roles.update({'is_doctor': true}) %}
+    {% elif current_user.roles == 'patient' %}
+    {% set all_roles = all_roles.update({'is_patient': true}) %}
+    {% endif %}
+
+
+{% endfor %}
+
+
+
+<div class="{{'tab-pane show active fade p-3' if active_tab=='view_patients' else 'tab-pane fade p-3'}}" id="nav-view_patients"
+    role="tabpanel" aria-labelledby="nav-view_patients-tab">
+    <form action=" " method="POST" enctype="multipart/form-data">
+        {{ user_form.hidden_tag() }}
+        <fieldset class='form-group'>
+            <legend class='border-bottom mb-4'>Personal Information</legend>
+            <img class="rounded-circle user-img" src="{{image_file}}" alt="">
+            <div class='form-group'>
+                <div class="row mb-3">
+                    <div class="col">
+                        <label for="fname" class="form-label">First Name</label>
+                        <input class="form-control" type="text" value="{{ user.fname}}" readonly>
+                    </div>
+                    <div class="col">
+                        <label for="lname" class="form-label">Last Name</label>
+                        <input class="form-control" type="text" value="{{ user.lname}}" readonly>
+                    </div>
+                    <div class="col">
+                        <label for="gender" class="form-label">Gender</label>
+                        <input class="form-control" type="text" value="{{ user.gender}}" readonly>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col">
+                        {{ user_form.username.label(class='form-control-label')}}
+                        {% if user_form.username.errors%}
+                        {{ user_form.username(class='form-control form-control-lg is-invalid')}}
+                        <div class="invalid-feedback">
+                            {% for error in user_form.username.errors %}
+                            <span>{{error}}</span>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        {{ user_form.username(class='form-control form-control')}}
+                        {% endif %}
+                    </div>
+                    <div class="col">
+                        {{ user_form.email.label(class='form-control-label')}}
+                        {% if user_form.email.errors%}
+                        {{ user_form.email(class='form-control form-control-lg is-invalid')}}
+                        <div class="invalid-feedback">
+                            {% for error in user_form.email.errors %}
+                            <span>{{error}}</span>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        {{ user_form.email(class='form-control form-control')}}
+                        {% endif %}
+                    </div>
+
+                    <div class="col">
+                        {{ user_form.mobile.label(class='form-control-label')}}
+                        {% if user_form.mobile.errors%}
+                        {{ user_form.mobile(class='form-control form-control-lg is-invalid')}}
+                        <div class="invalid-feedback">
+                            {% for error in user_form.mobile.errors %}
+                            <span>{{error}}</span>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        {{ user_form.mobile(class='form-control form-control')}}
+                        {% endif %}
+                    </div>
+
+                    <div class="col">
+                        {{ user_form.birth_date.label(class='form-control-label')}}
+                        {% if user_form.birth_date.errors%}
+                        {{ user_form.birth_date(class='form-control form-control-lg is-invalid')}}
+                        <div class="invalid-feedback">
+                            {% for error in user_form.birth_date.errors %}
+                            <span>{{error}}</span>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        {{ user_form.birth_date(class='form-control form-control')}}
+                        {% endif %}
+                    </div>
+                </div>
+
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend class="border-bottom my-3">More Information</legend>
+            <div class="form-group">
+                <div class="form-group">
+                    <div class="my-3">
+                        {{ user_form.details.label(class='bold-label') }}
+                        {{ user_form.details(class='form-control') }}
+                    </div>
+                    {%if all_roles.is_manager or all_roles.is_employee%}
+                    <div>
+                        {{ user_form.picture.label(class='bold-label')}}
+                        <br>
+    
+                        <label class="custom-file-upload">
+                            <img src="{{ url_for('static', filename='images (1).png') }}" alt="Upload" class="upload-icon">
+                            {{ user_form.picture(class='file-input') }} <!-- The actual file input is hidden -->
+                        </label>
+                        {% for error in user_form.picture.errors %}
+                            <span style="color: red;">[{{ error }}]</span>
+                        {% endfor %}
+                    </div>
+
+                    
+            
+                
+    
+                    <br>
+                <div class="col-12">
+                    <button class="btn purple" type="submit">Update</button>
+                </div>
+                {%endif%}
+            </div>
+        </fieldset>
+    </form>
+</div>
+
+
+
+{% endblock view_patients%}

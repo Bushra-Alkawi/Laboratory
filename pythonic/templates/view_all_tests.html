@@ -1,0 +1,71 @@
+{% extends "dashboard.html"%}
+{% block view_all_tests %}
+
+
+
+{% set all_roles = {'is_admin': false,
+                    'is_manager': false,
+                    'is_employee': false,
+                    'is_doctor':false,
+                    'is_patient': false}
+
+%}
+{% for role in current_user.roles %}
+    {% if current_user.roles == 'admin' %}
+    {% set all_roles = all_roles.update({'is_admin': true}) %}
+    {% elif current_user.roles == 'manager' %}
+    {% set all_roles = all_roles.update({'is_manager': true}) %}
+    {% elif current_user.roles == 'employee' %}
+    {% set all_roles = all_roles.update({'is_employee': true}) %}
+    {% elif current_user.roles == 'doctor' %}
+    {% set all_roles = all_roles.update({'is_doctor': true}) %}
+    {% elif current_user.roles == 'patient' %}
+    {% set all_roles = all_roles.update({'is_patient': true}) %}
+    {% endif %}
+
+
+{% endfor %}
+
+
+<!-- View tests-->
+<div class="{{'tab-pane show active fade p-3' if active_tab=='view_all_tests' else 'tab-pane fade p-3'}}" 
+id="nav-view_all_tests"
+    role="tabpanel" aria-labelledby="nav-view_all_tests-tab">
+
+
+    {%if all_roles.is_manager%}
+<h1><a href="{{url_for('new_test')}}" 
+    class="btn purple"><b>Add New Test + </b></a>
+    </h1>
+
+    {%endif%}
+<h1>Tests</h1>
+
+<ul class="list-group">
+    {% for test in tests %}
+        <li class="list-group-item">
+            {{ test.name }}
+
+
+            {%if all_roles.is_manager %}
+            <form action="{{ url_for('delete_test',test_id= test.id) }}" method="POST" 
+            class="btn pink btn-sm float-right bb">
+                <button type="submit" class="btn pink btn-sm">Delete</button>
+            </form>
+
+            <a href="{{url_for('test',test_id= test.id)}}" class="btn purple float-right bb">
+                Edit Test Details</a>
+
+                {% endif%}
+         
+
+            
+
+           
+
+        </li>
+    {% endfor %}
+</ul>
+    </div>
+
+{% endblock view_all_tests %}

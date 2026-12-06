@@ -1,0 +1,27 @@
+{% extends "dashboard.html"%}
+{% block view_doctors %}
+
+
+<!-- View doctors-->
+<div class="{{'tab-pane show active fade p-3' if active_tab=='view_doctors' else 'tab-pane fade p-3'}}" 
+id="nav-view_doctors"
+    role="tabpanel" aria-labelledby="nav-view_doctors-tab">
+
+<h1>doctors</h1>
+<ul class="list-group">
+    {% for doctor in doctors %}
+        <li class="list-group-item">
+            <a href="{{url_for('doctor', user_id=doctor.user_id)}}">{{ doctor.name }}</a>
+
+            <a href="{{ url_for('delete_doctor', user_id=doctor.user_id) }}" 
+            class="btn pink btn-sm float-right bb">Delete doctor</a>
+
+
+           
+
+        </li>
+    {% endfor %}
+</ul>
+    </div>
+
+{% endblock view_doctors %}

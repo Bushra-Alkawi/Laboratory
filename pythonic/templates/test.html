@@ -1,0 +1,78 @@
+{% extends "dashboard.html"%}
+{% block view_all_tests %}
+
+
+    <form action=" " method="POST" enctype="multipart/form-data">
+        {{ test_form.hidden_tag() }}
+        <fieldset class='form-group'>
+            <legend class='border-bottom mb-4'>Test Information</legend>
+            <div class='form-group'>
+
+                <div class="row mb-3">
+                    <div class="col">
+                        {{ test_form.name.label(class='bold-label')}}
+                        {% if test_form.name.errors%}
+                        {{ test_form.name(class='form-control form-control-lg is-invalid')}}
+                        <div class="invalid-feedback">
+                            {% for error in test_form.name.errors %}
+                            <span>{{error}}</span>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        {{ test_form.name(class='form-control form-control')}}
+                        {% endif %}
+                    </div>
+                    <div class="col">
+                        {{ test_form.description.label(class='bold-label')}}
+                        {% if test_form.description.errors%}
+                        {{ test_form.description(class='form-control form-control-lg is-invalid')}}
+                        <div class="invalid-feedback">
+                            {% for error in test_form.description.errors %}
+                            <span>{{error}}</span>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        {{ test_form.description(class='form-control form-control')}}
+                        {% endif %}
+                    </div>
+
+                    <div class="col">
+                        {{ test_form.low.label(class='bold-label')}}
+                        {% if test_form.low.errors%}
+                        {{ test_form.low(class='form-control form-control-lg is-invalid')}}
+                        <div class="invalid-feedback">
+                            {% for error in test_form.low.errors %}
+                            <span>{{error}}</span>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        {{ test_form.low(class='form-control form-control')}}
+                        {% endif %}
+                    </div>
+
+                    <div class="col">
+                        {{ test_form.high.label(class='bold-label')}}
+                        {% if test_form.high.errors%}
+                        {{ test_form.high(class='form-control form-control-lg is-invalid')}}
+                        <div class="invalid-feedback">
+                            {% for error in test_form.high.errors %}
+                            <span>{{error}}</span>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        {{ test_form.high(class='form-control form-control')}}
+                        {% endif %}
+                    </div>
+                </div>
+
+            </div>
+        </fieldset>
+        <div class="col-12">
+            <button class="btn purple" type="submit">Update</button>
+        </div>
+        
+    </form>
+
+
+
+{% endblock view_all_tests%}

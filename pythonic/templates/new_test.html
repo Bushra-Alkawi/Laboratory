@@ -1,0 +1,82 @@
+{% extends "dashboard.html"%}
+{% block new_test %}
+
+<!-- New Test-->
+<div class="{{'tab-pane show active fade p-3' if active_tab=='new_test' else 'tab-pane fade p-3'}}" 
+id="nav-new_test"
+    role="tabpanel" aria-labelledby="nav-new_test-tab">
+    <form action="/dashboard/new_test" method="POST" enctype="multipart/form-data">
+            {{ form.hidden_tag()}}
+            <fieldset class="form-group">
+                <div class="form-group">
+                    {{ form.name.label(class='bold-label')}}
+                    {% if form.name.errors%}
+                    {{ form.name(class='form-control form-control-lg is-invalid')}}
+                    <div class="invalid-feedback">
+                        {% for error in form.name.errors %}
+                        <span>{{error}}</span>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    {{ form.name(class='form-control form-control-lg')}}
+                    {% endif %}
+    
+                </div>
+
+                <div class="form-group">
+                    {{ form.description.label(class='bold-label')}}
+                    {% if form.description.errors%}
+                    {{ form.description(class='form-control form-control-lg is-invalid')}}
+                    <div class="invalid-feedback">
+                        {% for error in form.description.errors %}
+                        <span>{{error}}</span>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    {{ form.description(class='form-control form-control-lg')}}
+                    {% endif %}
+    
+                </div>
+
+                <div class="form-group">
+                    {{ form.low.label(class='bold-label')}}
+                    {% if form.low.errors%}
+                    {{ form.low(class='form-control form-control-lg is-invalid')}}
+                    <div class="invalid-feedback">
+                        {% for error in form.low.errors %}
+                        <span>{{error}}</span>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    {{ form.low(class='form-control form-control-lg')}}
+                    {% endif %}
+    
+                </div>
+                <div class="form-group">
+                    {{ form.high.label(class='bold-label')}}
+                    {% if form.high.errors%}
+                    {{ form.high(class='form-control form-control-lg is-invalid')}}
+                    <div class="invalid-feedback">
+                        {% for error in form.high.errors %}
+                        <span>{{error}}</span>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    {{ form.high(class='form-control form-control-lg')}}
+                    {% endif %}
+    
+                </div>
+
+                <br>
+                <div class="form-group">
+                    {{ form.submit(class='btn btn-outline-info')}}
+                </div>
+            </fieldset>
+        
+        
+    </form>
+
+</div>
+
+
+{% endblock new_test %}

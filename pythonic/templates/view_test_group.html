@@ -1,0 +1,83 @@
+{% extends 'dashboard.html' %}
+
+{% block  view_patients%}
+
+{% set all_roles = {'is_admin': false,
+                    'is_manager': false,
+                    'is_employee': false,
+                    'is_doctor':false,
+                    'is_patient': false}
+
+%}
+{% for role in current_user.roles %}
+    {% if current_user.roles == 'admin' %}
+    {% set all_roles = all_roles.update({'is_admin': true}) %}
+    {% elif current_user.roles == 'manager' %}
+    {% set all_roles = all_roles.update({'is_manager': true}) %}
+    {% elif current_user.roles == 'employee' %}
+    {% set all_roles = all_roles.update({'is_employee': true}) %}
+    {% elif current_user.roles == 'doctor' %}
+    {% set all_roles = all_roles.update({'is_doctor': true}) %}
+    {% elif current_user.roles == 'patient' %}
+    {% set all_roles = all_roles.update({'is_patient': true}) %}
+    {% endif %}
+
+
+{% endfor %}
+
+
+
+    <h3>{{ patient.name }}'s test Groups:</h3>
+    {% if all_roles.is_manager or all_roles.is_employee %}
+    <h1><a href="{{ url_for('create_test_group', patient_id=patient.id) }}" 
+        class="btn purple"><b>Create New Test Group + </b></a>
+        </h1>
+
+    {%endif%}
+    {% if test_groups %}
+        <ul class="list-group">
+            {% for group in test_groups %}
+                <li class="list-group-item"><b> {{group.date_posted.strftime('%Y-%m-%d %H:%M:%S')}}- Tests:</b> 
+                    <ul>
+                        {% for test in group.tests %}
+                            <li><b>{{ test.test.name }}:</b> {{ test.result }}</li>
+                        {% endfor %}
+                        
+                    </ul>
+                    {% if all_roles.is_manager or all_roles.is_employee%}
+
+                    <a href="{{ url_for('delete_test_group',test_group_id=group.id) }}" 
+            class="btn pink float-right" style="margin-left: 30px;">Delete</a>
+
+            {%endif%}
+                    <a href="{{ url_for('diagnose', patient_id = group.patient_id, group_id=group.id )}}" 
+                    class="btn purple float-right">Diagnose diseases</a>
+                    {% if all_roles.is_manager or all_roles.is_employee%}
+
+                    
+                    <a href="{{ url_for('assign_results', patient_id = group.patient_id, group_id=group.id )}}" 
+            class="btn purple  float-right bb">assign results</a>
+
+
+            
+               {% endif%}
+
+              
+<!-- 
+               <a href="{{ url_for('diagnose', patient_id = group.patient_id, group_id=group.id  )}}" 
+            class="btn purple  float-right">Diagnose</a> -->
+
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No tests found to diagnose any disease.</p>
+    {% endif %}
+
+    </br>
+    {%if all_roles.is_manager or all_roles.is_employee%}
+    <a href="{{ url_for('view_patients') }}">Back</a>
+
+    {% endif%}
+
+    {% endblock view_patients %}

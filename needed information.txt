@@ -1,0 +1,6 @@
+manager account:
+user name: firstManager_1
+password: PASS!!word123
+
+Manager_8
+purplePen

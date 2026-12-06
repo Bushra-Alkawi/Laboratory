@@ -1,0 +1,146 @@
+{%extends "layout.html"%}
+{% block content%}
+<!-- Tabs -->
+{% set all_roles = {'is_admin': false,
+                    'is_manager': false,
+                    'is_employee': false,
+                    'is_doctor':false,
+                    'is_patient': false}
+
+%}
+{% for role in current_user.roles %}
+    {% if current_user.roles == 'admin' %}
+    {% set all_roles = all_roles.update({'is_admin': true}) %}
+    {% elif current_user.roles == 'manager' %}
+    {% set all_roles = all_roles.update({'is_manager': true}) %}
+    {% elif current_user.roles == 'employee' %}
+    {% set all_roles = all_roles.update({'is_employee': true}) %}
+    {% elif current_user.roles == 'doctor' %}
+    {% set all_roles = all_roles.update({'is_doctor': true}) %}
+    {% elif current_user.roles == 'patient' %}
+    {% set all_roles = all_roles.update({'is_patient': true}) %}
+    {% endif %}
+
+
+{% endfor %}
+<!-- <h1>{{current_user.roles}}</h1> -->
+
+<!-- <h1>{{all_roles.is_admin }} , {{all_roles.is_manager }}, {{all_roles.is_employee }},
+     {{all_roles.is_doctor }}, {{all_roles.is_patient }} </h1> -->
+
+
+<div class="container my-5 bck">
+    <nav>
+        <div class="nav nav-tabs" id="tablist">
+            <a class="link" href="/dashboard/profile">
+                <button class="{{'nav-link active' if active_tab=='profile' else 'nav-link'}}"
+                 id="nav-profile-tab" style="color: #8e44ad;"
+                    data-bs-toggle="tab" data-bs-target="#nav-profile" type="button" role="tab"
+                    aria-controls="nav-profile" aria-selected="true">Profile</button>
+            </a>
+            {% if all_roles.is_manager %}
+            <a class="link" href="/dashboard/new_employee">
+                <button class="{{'nav-link active' if active_tab=='new_employee' else 'nav-link'}}" 
+                id="nav-new_employee-tab" style="color: #8e44ad;"
+                    data-bs-toggle="tab" data-bs-target="#nav-new_employee" type="button" role="tab"
+                    aria-controls="nav-new_employee" aria-selected="true">New Employee</button>
+            </a>
+            {% endif %}
+
+            {% if all_roles.is_manager%}
+            <a class="link" href="/dashboard/view_employees">
+                <button class="{{'nav-link active' if active_tab=='view_employees' else 'nav-link'}}" 
+                id="nav-view_employees-tab" style="color: #8e44ad;"
+                    data-bs-toggle="tab" data-bs-target="#nav-view_employees" type="button" role="tab"
+                    aria-controls="nav-view_employees" aria-selected="true">View Employees</button>
+            </a>
+            {% endif %}
+
+            {% if all_roles.is_manager or all_roles.is_employee%}
+            <a class="link" href="/dashboard/new_patient">
+                <button class="{{'nav-link active' if active_tab=='new_patient' else 'nav-link'}}" 
+                id="nav-new_patient-tab" style="color: #8e44ad;"
+                    data-bs-toggle="tab" data-bs-target="#nav-new_patient" type="button" role="tab"
+                    aria-controls="nav-new_patient" aria-selected="true">New Patient</button>
+            </a>
+            {% endif %}
+
+            
+            <a class="link" href="/dashboard/view_patients">
+                <button class="{{'nav-link active' if active_tab=='view_patients' else 'nav-link'}}" 
+                id="nav-view_patients-tab" style="color: #8e44ad;"
+                    data-bs-toggle="tab" data-bs-target="#nav-view_patients" type="button" role="tab"
+                    aria-controls="nav-view_patients" aria-selected="true">
+
+                    {% if all_roles.is_manager or all_roles.is_employee or all_roles.is_doctor %}
+                        View Patients
+                    {% else %}
+                          View my tests
+                    {% endif %}
+                    
+                </button>
+            </a>
+         
+
+
+
+            {% if all_roles.is_manager %}
+            <a class="link" href="/dashboard/new_doctor">
+                <button class="{{'nav-link active' if active_tab=='new_doctor' else 'nav-link'}}" 
+                id="nav-new_doctor-tab" style="color: #8e44ad;"
+                    data-bs-toggle="tab" data-bs-target="#nav-new_doctor" type="button" role="tab"
+                    aria-controls="nav-new_doctor" aria-selected="true">New Doctor</button>
+            </a>
+            {% endif %}
+
+
+            {% if all_roles.is_manager%}
+            <a class="link" href="/dashboard/view_doctors">
+                <button class="{{'nav-link active' if active_tab=='view_doctors' else 'nav-link'}}" 
+                id="nav-view_doctors-tab" style="color: #8e44ad;"
+                    data-bs-toggle="tab" data-bs-target="#nav-view_doctors" type="button" role="tab"
+                    aria-controls="nav-view_doctors" aria-selected="true">View Doctors</button>
+            </a>
+            {% endif %}
+
+
+            
+            <a class="link" href="/dashboard/view_all_tests">
+                <button class="{{'nav-link active' if active_tab=='view_all_tests' else 'nav-link'}}" 
+                id="nav-view_all_tests-tab" style="color: #8e44ad; "
+                    data-bs-toggle="tab" data-bs-target="#nav-view_all_tests" type="button" role="tab"
+                    aria-controls="nav-view_all_tests" aria-selected="true">View All Tests</button>
+            </a>
+
+
+           
+        </div>
+    </nav>
+    <!-- Tab contents here -->
+    <div class="tab-content" id="nav-tabContent">
+        <!-- profile -->
+        {% block profile %} {% endblock profile%}
+        <!-- New Employee -->
+        {% block new_employee %} {% endblock new_employee %}
+        <!-- View Employees -->
+        {% block view_employees %} {% endblock view_employees %}
+        <!-- New Patient -->
+        {% block new_patient %} {% endblock new_patient %}
+        <!-- View Patients -->
+        {% block view_patients %} {% endblock view_patients %}
+        <!-- New Test -->
+        {% block new_test %} {% endblock new_test %}
+        <!-- View All Tests -->
+        <!-- New doctor -->
+        {% block new_doctor %} {% endblock new_doctor %}
+        <!-- View doctors -->
+        {% block view_doctors %} {% endblock view_doctors %}
+
+        {% block view_all_tests %} {% endblock view_all_tests %}
+
+        <!-- patient_tests -->
+        {% block assign_tests %} {% endblock assign_tests %}
+    </div>
+</div>
+
+{% endblock content %}

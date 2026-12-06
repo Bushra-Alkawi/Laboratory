@@ -1,0 +1,120 @@
+{% extends "dashboard.html"%}
+{% block new_employee %}
+
+<!-- New Employee-->
+<div class="{{'tab-pane show active fade p-3' if active_tab=='new_employee' else 'tab-pane fade p-3'}}" 
+id="nav-new_employee"
+    role="tabpanel" aria-labelledby="nav-new_employee-tab">
+    <form action="/dashboard/new_employee" method="POST" enctype="multipart/form-data">
+            {{ form.hidden_tag()}}
+            <fieldset class="form-group">
+                <!-- <legend class="border-bottom mb-4"> Create an Account</legend> -->
+                <div class="form-group">
+                    {{ form.fname.label(class='bold-label')}}
+                    {% if form.fname.errors%}
+                    {{ form.fname(class='form-control form-control-lg is-invalid')}}
+                    <div class="invalid-feedback">
+                        {% for error in form.fname.errors %}
+                        <span>{{error}}</span>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    {{ form.fname(class='form-control form-control-lg')}}
+                    {% endif %}
+    
+                </div>
+                <div class="form-group">
+                    {{ form.lname.label(class='bold-label')}}
+                    {% if form.lname.errors%}
+                    {{ form.lname(class='form-control form-control-lg is-invalid')}}
+                    <div class="invalid-feedback">
+                        {% for error in form.lname.errors %}
+                        <span>{{error}}</span>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    {{ form.lname(class='form-control form-control-lg')}}
+                    {% endif %}
+    
+                </div>
+                
+                <div class="form-group">
+                    {{ form.email.label(class='bold-label')}}
+                    {% if form.email.errors%}
+                    {{ form.email(class='form-control form-control-lg is-invalid')}}
+                    <div class="invalid-feedback">
+                        {% for error in form.email.errors %}
+                        <span>{{error}}</span>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    {{ form.email(class='form-control form-control-lg')}}
+                    {% endif %}
+    
+                </div>
+
+                <div class="form-group">
+                    {{ form.mobile.label(class='bold-label')}}
+                    {% if form.mobile.errors%}
+                    {{ form.mobile(class='form-control form-control-lg is-invalid')}}
+                    <div class="invalid-feedback">
+                        {% for error in form.mobile.errors %}
+                        <span>{{error}}</span>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    {{ form.mobile(class='form-control form-control-lg')}}
+                    {% endif %}
+    
+                </div>
+
+                <div class="form-group">
+                    {{ form.birth_date.label(class='bold-label')}}
+                    {% if form.birth_date.errors%}
+                    {{ form.birth_date(class='form-control form-control-lg is-invalid')}}
+                    <div class="invalid-feedback">
+                        {% for error in form.birth_date.errors %}
+                        <span>{{error}}</span>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    {{ form.birth_date(class='form-control form-control-lg')}}
+                    {% endif %}
+    
+                </div>
+
+                
+                <div class="form-group">
+                    <label class="bold-label">Gender</label>
+                    {% for subfield in form.gender %}
+                        <div class="form-check">
+                            {{ subfield() }} <!-- Render the radio button -->
+                            <label class="form-check-label" for="{{ subfield.id }}">{{ subfield.label.text }}</label> <!-- Render the label without the marker -->
+                        </div>
+                    {% endfor %}
+                    {% if form.gender.errors %}
+                        <div class="invalid-feedback">
+                            {% for error in form.gender.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+    
+
+
+                
+
+                <br>
+                <div class="form-group">
+                    {{ form.submit(class='btn purple')}}
+                </div>
+            </fieldset>
+        
+        
+    </form>
+
+</div>
+
+
+{% endblock new_employee %}
