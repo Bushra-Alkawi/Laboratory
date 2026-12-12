@@ -1,4 +1,5 @@
 import os
+import sqlite3
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from flask_bcrypt import Bcrypt
@@ -31,5 +32,25 @@ login_manager.login_message_category = "info"
 ckeditor = CKEditor(app)
 
 from pythonic import routes
+from pythonic.models import Test
+
 with app.app_context():
     db.create_all()
+
+    if Test.query.count() == 0:
+        possible_paths = [
+            os.path.join(app.instance_path, 'pythonic.db'),
+            os.path.join(app.root_path, 'pythonic.db'),
+            'pythonic.db'
+        ]
+        for db_path in possible_paths:
+            if os.path.exists(db_path):
+                conn = sqlite3.connect(db_path)
+                cursor = conn.cursor()
+                cursor.execute("SELECT name, description, low, high FROM test")
+                for row in cursor.fetchall():
+                    new_test = Test(name=row[0], description=row[1], low=row[2], high=row[3])
+                    db.session.add(new_test)
+                db.session.commit()
+                conn.close()
+                break
