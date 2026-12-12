@@ -9,9 +9,8 @@ from flask_ckeditor import CKEditor
 
 app = Flask(__name__)
 
-app.config[
-    "SECRET_KEY"
-] = "62913a7dac3933f87a84626fcdeaaf9e2653f0a000843efd9bf2b31ba4767402"
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-secret-key")
+
 
 database_url = os.environ.get("DATABASE_URL")
 if database_url and database_url.startswith("postgres://"):
