@@ -1,3 +1,24 @@
+You can try these credentials for test:
 manager account:
 user name: Bushra_1
 password: PASS!!word123
+----------------------------
+Employees Accounts:
+user name: emp_Douaa_2
+password: emp_Douaa_Ajaj
+
+user name: emp_Shadi_3
+password: emp_Shadi_Omran
+----------------------------
+Patients Accounts:
+user name: Ahmad_4
+password: Ahmad_Orabi
+
+user name: Hasibah_5
+password: Hasibah_Quwatli
+----------------------------
+Doctor Account:
+user name: dr_Ola_6
+password: dr_Ola_Ali
+----------------------------
+
